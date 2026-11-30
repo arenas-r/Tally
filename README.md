@@ -123,4 +123,4 @@ docker compose -p tally-tests -f docker-compose.test.yaml down
    
 ```  
 
-For more information about registration tests, see [Testing Documentation.](ProjectSourceCode/test/README.md "ProjectSourceCode/test/README.md") [For manual user acceptance testing, see the UAT Plan.](MilestoneSubmissions/uat-plan.md "MilestoneSubmissions/uat-plan.md")  
+For more information about registration tests, see [Testing Documentation.](ProjectSourceCode/test/README.md "ProjectSourceCode/test/README.md") For manual user acceptance testing, [see the UAT Plan.](MilestoneSubmissions/uat-plan.md "MilestoneSubmissions/uat-plan.md")  
