@@ -1,4 +1,4 @@
-## Nov 18th: ## What's Changed
+## Nov 18th: What's Changed
 * added a utilities folder for reuseable java script code and a test fo… by @jenniferalex657 in https://github.com/arenas-r/Tally/pull/1
 * Database functionality by @arenas-r in https://github.com/arenas-r/Tally/pull/2
 * Changed file path for handlebars by @bjbuddyboy in https://github.com/arenas-r/Tally/pull/3
@@ -29,7 +29,7 @@
 * Path styling by @jenniferalex657 in https://github.com/arenas-r/Tally/pull/30
 * Path by @farooq1-web in https://github.com/arenas-r/Tally/pull/29
 
-## Nov 11th: ## What's Changed
+## Nov 11th: What's Changed
 * added a utilities folder for reuseable java script code and a test fo… by @jenniferalex657 in https://github.com/arenas-r/Tally/pull/1
 * Database functionality by @arenas-r in https://github.com/arenas-r/Tally/pull/2
 * Changed file path for handlebars by @bjbuddyboy in https://github.com/arenas-r/Tally/pull/3
