@@ -44,7 +44,8 @@ Tally is a web-based coursework management application designed to help students
    
 **Prerequisites**  
 Install the following software before running Tally locally:  
-- [Docker Desktop or Docker Engine with the Docker Compose v2 plugin](https://www.docker.com/products/docker-desktop/ "https://www.docker.com/products/docker-desktop/")  
+- [Docker Desktop](https://www.docker.com/products/docker-desktop/ "https://www.docker.com/products/docker-desktop/") or Docker Engine with the Docker Compose v2 plugin.
+
 Ensure Docker is running. Node.js, PostgreSQL, and Silo are provided through Docker containers and do not need to be installed separately for this setup. An AWS account is not required for local development using Silo.
 
 **Running the Application Locally**
@@ -79,7 +80,7 @@ docker compose -f docker-compose.yaml -f compose.silo.yaml up
 Docker Compose starts the PostgreSQL database, the local Silo object storage service, and the Node.js application. The database schema is initialized automatically on the first startup of a fresh database volume, and the application installs its Node.js dependencies before starting.  
 
 **4. Open Tally**  
-Visit [http://localhost:3000 in your browser. Register an account or log in to begin using the application.](http://localhost:3000 "http://localhost:3000")  
+Visit [http://localhost:3000 in your browser.](http://localhost:3000 "http://localhost:3000") Register an account or log in to begin using the application. 
 
 **5. Stop the application**  
 ```  
