@@ -158,73 +158,81 @@
         </div>
     </header>
 
-    <!-- Weekday headers -->
-    <div class="calendar-weekdays">
-        <div>Sun</div>
-        <div>Mon</div>
-        <div>Tue</div>
-        <div>Wed</div>
-        <div>Thu</div>
-        <div>Fri</div>
-        <div>Sat</div>
-    </div>
+    {{!-- Keep the weekday headers and dates aligned. --}}
+    <div class="calendar-scroll" role="region" aria-label="Monthly calendar" tabindex="0">
+        <div class="calendar-month">
+            <!-- Weekday headers -->
+            <div class="calendar-weekdays">
+                <div>Sun</div>
+                <div>Mon</div>
+                <div>Tue</div>
+                <div>Wed</div>
+                <div>Thu</div>
+                <div>Fri</div>
+                <div>Sat</div>
+            </div>
 
-    <!-- Calendar grid containing the month's assignments -->
-    <div class="calendar-grid">
-        {{#each days}}
+            <!-- Calendar grid containing the month's assignments -->
+            <div class="calendar-grid">
+                {{#each days}}
 
-            {{#if isBlank}}
+                    {{#if isBlank}}
 
-                <div class="calendar-day blank"></div>
+                        <div class="calendar-day blank"></div>
 
-            {{else}}
+                    {{else}}
 
-                <div class="calendar-day">
-                    <div class="day-number">
-                        {{day}}
-                    </div>
+                        <div class="calendar-day">
+                            <div class="day-number">
+                                {{day}}
+                            </div>
 
-                    {{#each assignments}}
+                            {{#each assignments}}
 
-                        <!--
-                            Store assignment details on the Calendar card.
-                            The details and edit dialogs use these values
-                            without needing another database request.
-                        -->
-                        <button
-                            type="button"
-                            class="calendar-assignment {{priority}}"
-                            data-id="{{assignment_id}}"
-                            data-course-id="{{course_id}}"
-                            data-name="{{assignment_name}}"
-                            data-course="{{course_code}} {{course_name}}"
-                            data-due-date="{{due_date}}"
-                            data-datetime="{{due_datetime}}"
-                            data-description="{{description}}"
-                            data-priority="{{priority}}"
-                            data-estimated="{{estimated_time}}"
-                            data-completed="{{completed}}"
-                            onclick="openAssignmentDetails(this)">
+                                <!--
+                                    Store assignment details on the Calendar card.
+                                    The details and edit dialogs use these values
+                                    without needing another database request.
+                                -->
+                                <button
+                                    type="button"
+                                    class="calendar-assignment {{priority}}"
+                                    data-id="{{assignment_id}}"
+                                    data-course-id="{{course_id}}"
+                                    data-name="{{assignment_name}}"
+                                    data-course="{{course_code}} {{course_name}}"
+                                    data-due-date="{{due_date}}"
+                                    data-datetime="{{due_datetime}}"
+                                    data-description="{{description}}"
+                                    data-priority="{{priority}}"
+                                    data-estimated="{{estimated_time}}"
+                                    data-completed="{{completed}}"
+                                    title="{{assignment_name}} — {{course_code}} {{course_name}}"
+                                    onclick="openAssignmentDetails(this)">
 
-                            <strong>
-                                {{assignment_name}}
-                            </strong>
+                                    {{!-- Keep the title, course and time on compact rows. --}}
+                                    <strong>{{assignment_name}}</strong>
+                                    <span class="assignment-summary">
+                                        <span class="assignment-course">{{course_code}} {{course_name}}</span>
+                                        <span class="assignment-time">{{due_time}}</span>
+                                    </span>
 
-                            <span>
-                                {{course_code}} {{course_name}}
-                            </span>
+                                    {{!-- Show priority and status without relying on color. --}}
+                                    <span class="assignment-labels">
+                                        <span class="tally-priority-label">{{#if priority}}Priority: {{priority}}{{else}}No priority{{/if}}</span>
+                                        <span class="tally-status-label tally-status-complete">Completed</span>
+                                        <span class="tally-status-label tally-status-pending">Pending</span>
+                                    </span>
+                                </button>
 
-                            <span class="assignment-time">
-                                {{due_time}}
-                            </span>
-                        </button>
+                            {{/each}}
+                        </div>
 
-                    {{/each}}
-                </div>
+                    {{/if}}
 
-            {{/if}}
-
-        {{/each}}
+                {{/each}}
+            </div>
+        </div>
     </div>
 </div>
 

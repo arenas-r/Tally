@@ -1,0 +1,46 @@
+{{!-- Theme and accessibility buttons. --}}
+<div class="tally-preferences" id="tally-preferences" hidden>
+  <button class="tally-pref-button" id="tally-theme-toggle" type="button" aria-label="Switch to dark mode">
+    <svg class="tally-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 13.3A9 9 0 0 1 10.7 3.1 9 9 0 1 0 20.9 13.3Z"/></svg>
+    <svg class="tally-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+    <span id="tally-theme-label" aria-hidden="true">Dark mode</span>
+  </button>
+  <button class="tally-pref-button" id="tally-accessibility-open" type="button" aria-label="Accessibility settings" aria-haspopup="dialog" aria-controls="tally-accessibility-dialog">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4" r="2"/><path d="m4 8 8 2 8-2M12 10v5m0 0-5 6m5-6 5 6"/></svg>
+    <span>Accessibility</span>
+  </button>
+  {{!-- Accessibility settings dialog. --}}
+  <dialog id="tally-accessibility-dialog" aria-labelledby="tally-accessibility-title" aria-describedby="tally-accessibility-description">
+    <div class="tally-pref-dialog-heading">
+      <h2 id="tally-accessibility-title">Accessibility settings</h2>
+      <button type="button" class="tally-pref-button tally-pref-close" id="tally-accessibility-close" aria-label="Close accessibility settings">&times;</button>
+    </div>
+    <p id="tally-accessibility-description">Changes apply immediately and are saved in this browser.</p>
+    {{!-- Text size options. --}}
+    <label class="tally-pref-field" for="tally-text-size">Text size</label>
+    <select id="tally-text-size" autofocus>
+      <option value="normal">Default</option>
+      <option value="large">Large (110%)</option>
+      <option value="larger">Extra large (125%)</option>
+    </select>
+    {{!-- Font choices use locally available fonts. --}}
+    <label class="tally-pref-field" for="tally-font">Font</label>
+    <select id="tally-font">
+      <option value="default">Default</option>
+      <option value="verdana">Verdana</option>
+      <option value="georgia">Georgia</option>
+      <option value="tahoma">Tahoma</option>
+    </select>
+    {{!-- Show priority and status labels. --}}
+    <label class="tally-pref-option">
+      <input type="checkbox" id="tally-color-blind" aria-describedby="tally-color-blind-help">
+      <span>Color blind accessibility</span>
+    </label>
+    <p class="tally-pref-help" id="tally-color-blind-help">Shows assignment priority and completion labels on the calendar.</p>
+    {{!-- Reset or close the settings. --}}
+    <div class="tally-pref-dialog-actions">
+      <button type="button" class="tally-pref-button" id="tally-preferences-reset">Reset accessibility</button>
+      <button type="button" class="tally-pref-button tally-pref-primary" id="tally-accessibility-done">Done</button>
+    </div>
+  </dialog>
+</div>

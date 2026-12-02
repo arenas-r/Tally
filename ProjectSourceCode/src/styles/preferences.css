@@ -1,0 +1,359 @@
+/* Default colors for the settings controls. */
+:root {
+  --tally-control-bg: #fff;
+  --tally-control-ink: #26332d;
+  --tally-control-line: #829488;
+  --tally-control-hover: #edf2ee;
+  --tally-focus: #245b4c;
+}
+
+/* Keep header controls in the page layout. */
+.tally-header-actions, .tally-preferences {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+.tally-header-actions { justify-content: flex-end; gap: 12px; }
+.tally-preferences[hidden] { display: none !important; }
+.app-topbar, .auth-topbar, .site-header {
+  height: auto;
+  min-height: 64px;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+.auth-topbar { min-height: 72px; }
+.site-header { min-height: 70px; }
+.site-header .header-actions { flex-wrap: wrap; gap: 12px; }
+.tally-pref-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 6px 10px;
+  background: var(--tally-control-bg);
+  color: var(--tally-control-ink);
+  border: 1px solid var(--tally-control-line);
+  border-radius: 6px;
+  font: inherit;
+  font-size: .85rem;
+  font-weight: 600;
+  line-height: 1.3;
+  cursor: pointer;
+}
+.tally-pref-button:hover { background: var(--tally-control-hover); }
+.tally-pref-button:focus-visible, #tally-accessibility-dialog :is(input, select):focus-visible {
+  outline: 3px solid var(--tally-focus);
+  outline-offset: 3px;
+}
+.tally-pref-button svg {
+  width: 19px;
+  height: 19px;
+  flex: 0 0 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.tally-sun, [data-bs-theme="dark"] .tally-moon { display: none; }
+[data-bs-theme="dark"] .tally-sun { display: block; }
+@media (max-width: 760px) {
+  .app-topbar, .auth-topbar, .site-header { justify-content: space-between; }
+  .site-header .header-actions { justify-content: flex-start; }
+  .tally-header-actions { justify-content: flex-start; }
+}
+@media (max-width: 600px) {
+  .app-topbar, .site-header { min-height: 60px; }
+  .auth-topbar { padding-inline: 16px; }
+  .tally-header-actions { width: 100%; }
+  .tally-preferences { gap: 6px; }
+  .tally-pref-button { padding-inline: 8px; }
+  .site-header .header-actions { width: 100%; }
+}
+/* Style the settings dialog. */
+#tally-accessibility-dialog:not([open]) { display: none; }
+#tally-accessibility-dialog {
+  box-sizing: border-box;
+  width: min(420px, calc(100% - 32px));
+  max-height: calc(100% - 32px);
+  margin: auto;
+  padding: clamp(16px, 4vw, 24px);
+  overflow: auto;
+  background: var(--tally-control-bg);
+  color: var(--tally-control-ink);
+  border: 1px solid var(--tally-control-line);
+  border-radius: 12px;
+  box-shadow: 0 12px 40px #0004;
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.5;
+  text-align: left;
+}
+#tally-accessibility-dialog::backdrop { background: #0008; }
+.tally-pref-dialog-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.tally-pref-dialog-heading h2 { margin: 0; font-size: 1.25rem; }
+.tally-pref-close { min-width: 44px; font-size: 1.4rem; }
+#tally-accessibility-description { font-size: .9rem; margin: 12px 0 18px; }
+.tally-pref-field { display: block; font-weight: 600; margin-bottom: 6px; }
+#tally-accessibility-dialog select {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  margin: 0 0 12px;
+  padding: 8px;
+  background: var(--tally-control-bg);
+  color: var(--tally-control-ink);
+  border: 1px solid var(--tally-control-line);
+  border-radius: 6px;
+  font: inherit;
+}
+.tally-pref-dialog-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-top: 18px; }
+.tally-pref-primary, .tally-pref-primary:hover { background: #285b49; color: #fff; border-color: #285b49; }
+.tally-pref-primary:hover { background: #1e493a; }
+
+/* Dark mode colors. */
+:root[data-bs-theme="dark"] {
+  color-scheme: dark;
+  --ink: #e4ece7;
+  --muted: #b4c2b9;
+  --green: #a2dfc3;
+  --green-dark: #c4f4da;
+  --paper: #151c19;
+  --line: #46564e;
+  --white: #202b25;
+  --tally-surface: #202b25;
+  --tally-raised: #29372f;
+  --tally-hover: #34473c;
+  --tally-field: #18221d;
+  --tally-border: #53655b;
+  --tally-success-bg: #203d30;
+  --tally-success-text: #a2dfb9;
+  --tally-danger-bg: #462a2e;
+  --tally-danger-text: #ffb9bf;
+  --tally-control-bg: #202b25;
+  --tally-control-ink: var(--ink);
+  --tally-control-line: #71887b;
+  --tally-control-hover: #34473c;
+  --tally-focus: #a2dfc3;
+  --bs-body-color: var(--ink);
+  --bs-body-bg: var(--paper);
+  --bs-secondary-color: var(--muted);
+  --bs-secondary-bg: var(--tally-raised);
+  --bs-tertiary-bg: var(--tally-surface);
+  --bs-emphasis-color: var(--ink);
+  --bs-border-color: var(--tally-border);
+  --bs-link-color: var(--green);
+  --bs-link-color-rgb: 162, 223, 195;
+  --bs-link-hover-color: var(--green-dark);
+  --bs-link-hover-color-rgb: 196, 244, 218;
+}
+[data-bs-theme="dark"] body,
+[data-bs-theme="dark"] .app-body,
+[data-bs-theme="dark"] .auth-body { background: var(--paper); color: var(--ink); }
+[data-bs-theme="dark"] .app-topbar,
+[data-bs-theme="dark"] .app-sidebar,
+[data-bs-theme="dark"] .auth-topbar,
+[data-bs-theme="dark"] .feature-section { background: var(--tally-surface); border-color: var(--line); }
+[data-bs-theme="dark"] .topbar-link,
+[data-bs-theme="dark"] .app-nav a,
+[data-bs-theme="dark"] .sidebar-label,
+[data-bs-theme="dark"] .auth-home-link,
+[data-bs-theme="dark"] .site-nav a,
+[data-bs-theme="dark"] .login-link,
+[data-bs-theme="dark"] .site-footer > a:last-child,
+[data-bs-theme="dark"] .hero-aside li > span,
+[data-bs-theme="dark"] .hero-aside li p,
+[data-bs-theme="dark"] .feature-number,
+[data-bs-theme="dark"] .site-footer > span { color: var(--muted); }
+[data-bs-theme="dark"] .topbar-link:hover,
+[data-bs-theme="dark"] .auth-home-link:hover,
+[data-bs-theme="dark"] .site-nav a:hover,
+[data-bs-theme="dark"] .login-link:hover,
+[data-bs-theme="dark"] .site-footer > a:last-child:hover { color: var(--green); }
+[data-bs-theme="dark"] .app-nav a:is(:hover, :focus) { background: var(--tally-hover); color: var(--green); }
+[data-bs-theme="dark"] .button, [data-bs-theme="dark"] .app-content .btn-primary { background: #285b49; border-color: #538b72; color: #fff; }
+[data-bs-theme="dark"] .button:hover, [data-bs-theme="dark"] .app-content .btn-primary:hover { background: #1e493a; color: #fff; }
+[data-bs-theme="dark"] .app-content .card,
+[data-bs-theme="dark"] .card,
+[data-bs-theme="dark"] .account-card,
+[data-bs-theme="dark"] .auth-card,
+[data-bs-theme="dark"] .node-card,
+[data-bs-theme="dark"] .course-card,
+[data-bs-theme="dark"] .course-details,
+[data-bs-theme="dark"] .assignments-panel,
+[data-bs-theme="dark"] .course-action-btn { background: var(--tally-surface); color: var(--ink); border-color: var(--tally-border); }
+[data-bs-theme="dark"] .auth-intro,
+[data-bs-theme="dark"] .auth-switch,
+[data-bs-theme="dark"] .account-heading > p:last-child,
+[data-bs-theme="dark"] .account-section-title p,
+[data-bs-theme="dark"] .account-fields small,
+[data-bs-theme="dark"] .courses-subtitle,
+[data-bs-theme="dark"] .course-code,
+[data-bs-theme="dark"] .course-details-code,
+[data-bs-theme="dark"] .assignment-due,
+[data-bs-theme="dark"] .assignment-description,
+[data-bs-theme="dark"] .assignments-empty,
+[data-bs-theme="dark"] .course-action-btn { color: var(--muted); }
+[data-bs-theme="dark"] .auth-switch a,
+[data-bs-theme="dark"] .account-eyebrow,
+[data-bs-theme="dark"] .course-details-label,
+[data-bs-theme="dark"] .toggle-icon,
+[data-bs-theme="dark"] .card-link { color: var(--green); }
+[data-bs-theme="dark"] .auth-card input,
+[data-bs-theme="dark"] .account-fields input,
+[data-bs-theme="dark"] .account-fields select,
+[data-bs-theme="dark"] .form-control,
+[data-bs-theme="dark"] .form-select,
+[data-bs-theme="dark"] #attachment-file,
+[data-bs-theme="dark"] #import-calendar-form input[type="file"] { background-color: var(--tally-field); color: var(--ink); border-color: var(--tally-border); }
+[data-bs-theme="dark"] input::placeholder,
+[data-bs-theme="dark"] textarea::placeholder { color: var(--muted); opacity: 1; }
+[data-bs-theme="dark"] .account-fields input[readonly] { background: var(--tally-raised); color: var(--muted); }
+[data-bs-theme="dark"] .account-actions,
+[data-bs-theme="dark"] .node-card.active .content,
+[data-bs-theme="dark"] .assignment-card,
+[data-bs-theme="dark"] #assignment-attachments,
+[data-bs-theme="dark"] .list-group-item { border-color: var(--tally-border); }
+[data-bs-theme="dark"] .account-notice,
+[data-bs-theme="dark"] .form-success { color: var(--tally-success-text); background: var(--tally-success-bg); }
+[data-bs-theme="dark"] .account-error,
+[data-bs-theme="dark"] .form-error { color: var(--tally-danger-text); background: var(--tally-danger-bg); }
+[data-bs-theme="dark"] .container-fluid h1 { color: var(--green) !important; }
+[data-bs-theme="dark"] .card-title,
+[data-bs-theme="dark"] .courses-page,
+[data-bs-theme="dark"] .courses-title,
+[data-bs-theme="dark"] .course-name,
+[data-bs-theme="dark"] .course-details-heading,
+[data-bs-theme="dark"] .assignment-name { color: var(--ink); }
+[data-bs-theme="dark"] .list-group-item-action:hover { background: var(--tally-hover); color: var(--green); }
+[data-bs-theme="dark"] .course-image-placeholder { background: linear-gradient(135deg, #304e40, #24392f); color: var(--green); }
+[data-bs-theme="dark"] .assignments-toggle,
+[data-bs-theme="dark"] .collapsible:hover { background: var(--tally-raised); color: var(--ink); }
+[data-bs-theme="dark"] .assignments-toggle:hover { background: var(--tally-hover); }
+[data-bs-theme="dark"] .course-edit-btn:hover,
+[data-bs-theme="dark"] .assignment-status { background: var(--tally-success-bg); border-color: #54866a; color: var(--tally-success-text); }
+[data-bs-theme="dark"] .course-delete-btn:hover,
+[data-bs-theme="dark"] .assignment-status.overdue { background: var(--tally-danger-bg); border-color: #a65b65; color: var(--tally-danger-text); }
+[data-bs-theme="dark"] .assignment-card:has(.assignment-status.overdue) .assignment-due { color: var(--tally-danger-text); }
+[data-bs-theme="dark"] .course-card:hover,
+[data-bs-theme="dark"] .node-card:hover,
+[data-bs-theme="dark"] .node-card.active { border-color: #8ab69d; }
+/* Dark mode Bootstrap buttons. */
+[data-bs-theme="dark"] .btn-outline-dark { --bs-btn-color: var(--ink); --bs-btn-border-color: var(--muted); --bs-btn-hover-color: var(--ink); --bs-btn-hover-bg: var(--tally-hover); --bs-btn-hover-border-color: var(--muted); --bs-btn-active-color: var(--ink); --bs-btn-active-bg: var(--tally-hover); --bs-btn-active-border-color: var(--muted); }
+[data-bs-theme="dark"] .btn-outline-secondary { --bs-btn-color: var(--muted); --bs-btn-border-color: var(--tally-border); }
+[data-bs-theme="dark"] .btn-outline-success { --bs-btn-color: var(--green); --bs-btn-border-color: #79ab90; }
+[data-bs-theme="dark"] .btn-light { --bs-btn-color: var(--ink); --bs-btn-bg: var(--tally-raised); --bs-btn-border-color: var(--tally-border); --bs-btn-hover-color: var(--ink); --bs-btn-hover-bg: var(--tally-hover); --bs-btn-hover-border-color: var(--tally-border); --bs-btn-active-color: var(--ink); --bs-btn-active-bg: var(--tally-hover); --bs-btn-active-border-color: var(--tally-border); }
+[data-bs-theme="dark"] .modal-subtitle { color: var(--muted); }
+
+/* Dark mode calendar and assignment forms. */
+[data-bs-theme="dark"] .calendar-page,
+[data-bs-theme="dark"] .calendar-page .calendar-header h1,
+[data-bs-theme="dark"] .calendar-page .day-number,
+[data-bs-theme="dark"] .calendar-page .calendar-assignment strong,
+[data-bs-theme="dark"] #assignment-details-dialog,
+[data-bs-theme="dark"] #edit-assignment-dialog { color: var(--ink); }
+[data-bs-theme="dark"] .calendar-page .calendar-navigation a, [data-bs-theme="dark"] #attachment-list a { color: var(--green); }
+[data-bs-theme="dark"] .calendar-page .calendar-navigation a:hover, [data-bs-theme="dark"] #attachment-list a:hover { color: var(--green-dark); }
+[data-bs-theme="dark"] .calendar-page #assignment-form-container,
+[data-bs-theme="dark"] .calendar-page #import-calendar-form-container,
+[data-bs-theme="dark"] .calendar-page .calendar-day,
+[data-bs-theme="dark"] #assignment-details-dialog,
+[data-bs-theme="dark"] #edit-assignment-dialog { background: var(--tally-surface); border-color: var(--tally-border); }
+[data-bs-theme="dark"] .calendar-page .calendar-weekdays div,
+[data-bs-theme="dark"] .calendar-page .calendar-day.blank,
+[data-bs-theme="dark"] .calendar-page .calendar-assignment { background: var(--tally-raised); color: var(--ink); border-color: var(--tally-border); }
+[data-bs-theme="dark"] .calendar-page .calendar-assignment:hover { background: var(--tally-hover); border-color: #79ab90; }
+[data-bs-theme="dark"] .calendar-page .calendar-assignment.high { border-left-color: #ff9696; }
+[data-bs-theme="dark"] .calendar-page .calendar-assignment.medium { border-left-color: #efc46f; }
+[data-bs-theme="dark"] .calendar-page .calendar-assignment.low { border-left-color: #8ed2ae; }
+[data-bs-theme="dark"] .calendar-page .calendar-assignment[data-completed="true"] { background: var(--tally-success-bg); border-color: #54866a; border-left-color: #8ed2ae; }
+[data-bs-theme="dark"] .calendar-page .calendar-assignment[data-completed="true"]:hover { background: #2b4e3e; }
+[data-bs-theme="dark"] .calendar-page .calendar-assignment[data-completed="true"] strong, [data-bs-theme="dark"] .calendar-page .calendar-assignment[data-completed="true"] strong::before { color: var(--tally-success-text); }
+[data-bs-theme="dark"] .calendar-page .calendar-assignment span,
+[data-bs-theme="dark"] .calendar-page .calendar-assignment[data-completed="true"] span,
+[data-bs-theme="dark"] #assignment-attachments .attachment-help,
+[data-bs-theme="dark"] #new-assignment-form .attachment-help,
+[data-bs-theme="dark"] .attachment-size,
+[data-bs-theme="dark"] #attachment-message { color: var(--muted); }
+[data-bs-theme="dark"] .calendar-page #new-assignment-form :is(input, select, textarea),
+[data-bs-theme="dark"] #edit-assignment-form :is(input, select, textarea) { background: var(--tally-field); color: var(--ink); border-color: var(--tally-border); }
+[data-bs-theme="dark"] #cancel-edit-button { background: var(--tally-raised); color: var(--ink); }
+[data-bs-theme="dark"] #cancel-edit-button:hover { background: var(--tally-hover); }
+[data-bs-theme="dark"] .assignment-toast { background: var(--tally-danger-bg); color: var(--tally-danger-text); border-color: #a65b65; }
+[data-bs-theme="dark"] .assignment-toast.success { background: var(--tally-success-bg); color: var(--tally-success-text); border-color: #54866a; }
+
+/* Text size settings. */
+:root[data-tally-text="large"] { font-size: 110%; }
+:root[data-tally-text="larger"] { font-size: 125%; }
+:root[data-tally-text]:not([data-tally-text="normal"]) body { font-size: 1rem; }
+/* Keep larger text within the existing layout. */
+[data-tally-text]:not([data-tally-text="normal"]) .calendar-page .calendar-assignment { font-size: .85rem; }
+[data-tally-text]:not([data-tally-text="normal"]) .assignment-toast { font-size: .9rem; }
+[data-tally-text]:not([data-tally-text="normal"]) .calendar-buttons { flex-wrap: wrap; gap: 8px; }
+[data-tally-text]:not([data-tally-text="normal"]) .app-nav a { overflow-wrap: anywhere; }
+[data-tally-text]:not([data-tally-text="normal"]) .node-card.active .content { max-height: none; overflow-wrap: anywhere; }
+[data-tally-text]:not([data-tally-text="normal"]) .collapsible { flex-wrap: wrap; }
+[data-tally-text]:not([data-tally-text="normal"]) .homework-path-page > .position-absolute { position: static !important; margin-bottom: 12px; }
+[data-tally-text]:not([data-tally-text="normal"]) .courses-header { flex-wrap: wrap; }
+[data-tally-text]:not([data-tally-text="normal"]) .app-content .list-group-item { flex-wrap: wrap; gap: 6px; overflow-wrap: anywhere; }
+[data-tally-text]:not([data-tally-text="normal"]) .assignment-top-row { flex-wrap: wrap; }
+[data-tally-text]:not([data-tally-text="normal"]) .app-nav { grid-template-columns: repeat(auto-fit, minmax(min(100%, 100px), 1fr)); }
+@media (min-width: 601px) {
+  [data-tally-text]:not([data-tally-text="normal"]) .app-nav { grid-template-columns: 1fr; }
+}
+
+/* Wrap large landing page text on small screens. */
+[data-tally-text]:not([data-tally-text="normal"]) .hero-copy,
+[data-tally-text]:not([data-tally-text="normal"]) .hero-aside { min-width: 0; }
+[data-tally-text]:not([data-tally-text="normal"]) .hero h1 { overflow-wrap: anywhere; }
+
+/* Style the new settings. */
+.tally-pref-option { display: flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; }
+.tally-pref-option input { width: 20px; height: 20px; margin: 0; flex-shrink: 0; accent-color: #27745c; }
+.tally-pref-help { font-size: .8rem; margin: 0 0 8px 30px; }
+
+/* Use the selected font without downloading fonts. */
+:root[data-tally-font="verdana"] { --tally-font: Verdana, Geneva, sans-serif; }
+:root[data-tally-font="georgia"] { --tally-font: Georgia, "Times New Roman", serif; }
+:root[data-tally-font="tahoma"] { --tally-font: Tahoma, Arial, sans-serif; }
+[data-tally-font]:not([data-tally-font="default"]) :is(body, .calendar-page, .assignment-toast, dialog, input, select, textarea, button) {
+  font-family: var(--tally-font);
+}
+[data-tally-font]:not([data-tally-font="default"]) :is(#tally-accessibility-dialog, #assignment-details-dialog, #edit-assignment-dialog) { font-family: var(--tally-font); }
+
+/* Let wider fonts wrap instead of clipping content. */
+[data-tally-font]:not([data-tally-font="default"]) :is(.hero-copy, .hero-aside, .app-nav a, .node-assignment, .course-name, .course-details-heading, .list-group-item, .auth-card, .account-fields) { min-width: 0; overflow-wrap: anywhere; }
+[data-tally-font]:not([data-tally-font="default"]) :is(.hero h1, .feature-card, .about-section, .card-body, .calendar-navigation) { overflow-wrap: anywhere; }
+[data-tally-font]:not([data-tally-font="default"]) :is(.collapsible, .calendar-buttons, .courses-header, .assignment-top-row, .app-content .list-group-item, .calendar-navigation) { flex-wrap: wrap; gap: 8px; }
+[data-tally-font]:not([data-tally-font="default"]) .node-card.active .content { max-height: none; overflow-wrap: anywhere; }
+[data-tally-font]:not([data-tally-font="default"]) .node-card .card-text { white-space: normal; overflow-wrap: anywhere; min-width: 0; flex-shrink: 1; }
+[data-tally-font]:not([data-tally-font="default"]) .homework-path-page > .position-absolute { position: static !important; margin-bottom: 12px; }
+[data-tally-font]:not([data-tally-font="default"]) .app-nav { grid-template-columns: repeat(auto-fit, minmax(min(100%, 100px), 1fr)); }
+@media (min-width: 601px) {
+  [data-tally-font]:not([data-tally-font="default"]) .app-nav { grid-template-columns: 1fr; }
+}
+
+/* Use distinct colors and border styles for calendar priorities. */
+[data-tally-color-blind] { --tally-high: #a64600; --tally-medium: #005a9c; --tally-low: #6b4194; --tally-completed: #505b65; }
+[data-bs-theme="dark"][data-tally-color-blind] { --tally-high: #ffb66d; --tally-medium: #79c6ff; --tally-low: #d9b2ff; --tally-completed: #b8c6d4; }
+[data-tally-color-blind] .calendar-page .calendar-assignment.high { border-left: 4px solid var(--tally-high); }
+[data-tally-color-blind] .calendar-page .calendar-assignment.medium { border-left: 4px dashed var(--tally-medium); }
+[data-tally-color-blind] .calendar-page .calendar-assignment.low { border-left: 4px dotted var(--tally-low); }
+[data-tally-color-blind] .calendar-page .calendar-assignment[data-completed="true"] { border-left: 4px double var(--tally-completed); }
+
+/* Show actual text labels only when color blind mode is enabled. */
+.calendar-page .calendar-assignment :is(.tally-priority-label, .tally-status-label) { display: none; }
+[data-tally-color-blind] .calendar-page .calendar-assignment :is(.tally-priority-label, .tally-status-label) {
+  font-weight: 700;
+  color: var(--ink);
+}
+[data-tally-color-blind] .calendar-page .calendar-assignment .tally-priority-label,
+[data-tally-color-blind] .calendar-page .calendar-assignment[data-completed="true"] .tally-status-complete,
+[data-tally-color-blind] .calendar-page .calendar-assignment:not([data-completed="true"]) .tally-status-pending { display: block; }
+
+/* Show the priority and status on one row. */
+[data-tally-color-blind] .calendar-page .calendar-assignment .assignment-labels { display: flex; }
