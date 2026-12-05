@@ -6,6 +6,9 @@
   <title>{{title}}</title>
   <link rel="stylesheet" href="/styles/main.css">
   {{#if stylesheet}}<link rel="stylesheet" href="/styles/{{stylesheet}}">{{/if}}
+    {{!-- Load shared display settings. --}}
+    <link rel="stylesheet" href="/styles/preferences.css?v=6">
+    <script src="/client/preferences.js?v=6"></script>
 </head>
 <body class="auth-body">
   <header class="auth-topbar">
@@ -13,7 +16,11 @@
       <img src="/images/tally-mark.svg" alt="" width="36" height="36">
       <span>Tally</span>
     </a>
-    <a class="auth-home-link" href="/">Back to home</a>
+    <div class="tally-header-actions">
+      <a class="auth-home-link" href="/">Back to home</a>
+      {{!-- Show display settings in the header. --}}
+      {{> preferences}}
+    </div>
   </header>
   {{{body}}}
 </body>

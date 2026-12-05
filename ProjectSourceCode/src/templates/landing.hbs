@@ -7,12 +7,15 @@
   <title>{{title}}</title>
   <link rel="stylesheet" href="/styles/main.css">
   <link rel="stylesheet" href="/styles/landing.css">
+    {{!-- Load shared display settings. --}}
+    <link rel="stylesheet" href="/styles/preferences.css?v=6">
+    <script src="/client/preferences.js?v=6"></script>
 </head>
 <body class="landing-body">
   <header class="site-header">
     <a class="brand" href="/" aria-label="Tally home"><img src="/images/tally-mark.svg" alt="" width="34" height="34"><span>Tally</span></a>
     <nav class="site-nav" aria-label="Main navigation"><a href="#features">Features</a><a href="#about">About</a></nav>
-    <div class="header-actions"><a class="login-link" href="/login">Log in</a><a class="button button-small" href="/login/register">Register</a></div>
+    <div class="header-actions"><a class="login-link" href="/login">Log in</a><a class="button button-small" href="/login/register">Register</a>{{!-- Show display settings. --}}{{> preferences}}</div>
   </header>
 
   <main>
